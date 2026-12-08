@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Feliz Día de las Madres, Suegra 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #040308;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      touch-action: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .top-header {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 560px;
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .neon-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.9rem, 6.8vw, 3.1rem);
+      line-height: 1.12;
+      color: #fff5f8;
+      text-shadow:
+        0 0 8px rgba(255, 105, 155, 0.95),
+        0 0 22px rgba(255, 65, 125, 0.8),
+        0 0 40px rgba(255, 150, 185, 0.55);
+      animation: pulseRose 3.2s ease-in-out infinite alternate;
+    }
+
+    .subtitle-hint {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      letter-spacing: 0.5px;
+      color: rgba(255, 228, 238, 0.85);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+    }
+
+    @keyframes pulseRose {
+      from {
+        text-shadow:
+          0 0 7px rgba(255, 100, 150, 0.85),
+          0 0 18px rgba(255, 60, 115, 0.7),
+          0 0 34px rgba(255, 140, 175, 0.45);
+      }
+      to {
+        text-shadow:
+          0 0 12px rgba(255, 135, 175, 1),
+          0 0 28px rgba(255, 80, 135, 0.92),
+          0 0 50px rgba(255, 175, 200, 0.75);
+      }
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .open-letter-btn {
+      background: rgba(255, 85, 140, 0.24);
+      border: 1px solid rgba(255, 165, 195, 0.6);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(255, 85, 135, 0.38);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .open-letter-btn:active {
+      transform: scale(0.96);
+    }
+
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .letter-overlay.active {
+      display: flex;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .letter-card {
+      width: 100%;
+      max-width: 430px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(42, 14, 28, 0.97), rgba(15, 11, 24, 0.98));
+      border: 1px solid rgba(255, 155, 190, 0.42);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 95, 145, 0.22);
+    }
+
+    .letter-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.05rem;
+      color: #ff9ec2;
+      margin-bottom: 12px;
+    }
+
+    .letter-card p {
+      font-size: 0.91rem;
+      line-height: 1.62;
+      color: #f9eef3;
+      margin-bottom: 12px;
+    }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.55rem;
+      color: #ffc2d9;
+      margin-top: 6px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #d93b74, #f082a8);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <header class="top-header">
+    <h1 class="neon-title">Feliz Día de las Madres, Suegra 🌹</h1>
+    <p class="subtitle-hint">Mueve a Saturno • Acerca o aleja • Toca el planeta para leer tu carta</p>
+  </header>
+
+  <div class="bottom-bar">
+    <button class="open-letter-btn" id="openLetterBtn">💌 Leer cartita de tu yerno</button>
+  </div>
+
+  <div class="letter-overlay" id="letterOverlay">
+    <div class="letter-card">
+      <h2>Feliz Día de las Madres 🌹</h2>
+      <p>
+        Hoy quiero desearle un día muy bonito, lleno de paz, alegría, salud y momentos que le saquen muchas sonrisas. Que pase un día increíble como usted se merece.
+      </p>
+      <p>
+        Le escribo esta cartita con mucho afecto y respeto para recordarle lo valiosa que es. De verdad le tengo un gran cariño y aprecio mucho todo lo que significa para su familia y también para mí.
+      </p>
+      <p>
+        Gracias por ser tan especial, por su corazón y por el lugar tan importante que ocupa. Siempre puede contar con mi respeto y mi cariño sincero.
+      </p>
+      <div class="letter-sign">Con mucho afecto, su yerno 🌹</div>
+      <button class="close-btn" id="closeLetterBtn">Cerrar</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(
+      55,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.set(0, 8.5, 24);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.minDistance = 7.5;
+    controls.maxDistance = 44;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.5;
+
+    // Luces
+    const ambientLight = new THREE.AmbientLight(0xffc9dc, 0.8);
+    scene.add(ambientLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff4f8, 2.3);
+    sunLight.position.set(18, 14, 16);
+    scene.add(sunLight);
+
+    const rimLight = new THREE.PointLight(0xff6ba3, 2.2, 55);
+    rimLight.position.set(-15, -6, -12);
+    scene.add(rimLight);
+
+    // 1. Fondo de estrellas
+    function createStars() {
+      const starCount = 2600;
+      const positions = new Float32Array(starCount * 3);
+      const colors = new Float32Array(starCount * 3);
+
+      for (let i = 0; i < starCount; i++) {
+        const r = 65 + Math.random() * 145;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.cos(phi);
+        positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+        const tint = Math.random();
+        const c = new THREE.Color();
+        if (tint < 0.7) c.setHex(0xffffff);
+        else if (tint < 0.88) c.setHex(0xffd6e6);
+        else c.setHex(0xffa6c9);
+
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.42,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.92
+      });
+
+      const stars = new THREE.Points(geo, mat);
+      scene.add(stars);
+      return stars;
+    }
+
+    const stars = createStars();
+
+    // 2. Planeta Saturno con bandas atmosféricas suaves
+    function createSaturnTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0.0, '#d8b48c');
+      grad.addColorStop(0.22, '#f2d3a8');
+      grad.addColorStop(0.42, '#cfa174');
+      grad.addColorStop(0.55, '#ebd0a7');
+      grad.addColorStop(0.76, '#c7996e');
+      grad.addColorStop(1.0, '#d8b48c');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < 65; i++) {
+        const y = Math.random() * canvas.height;
+        const h = 3 + Math.random() * 14;
+        ctx.fillStyle = Math.random() > 0.5
+          ? `rgba(255, 244, 224, ${0.05 + Math.random() * 0.1})`
+          : `rgba(110, 72, 42, ${0.05 + Math.random() * 0.09})`;
+        ctx.fillRect(0, y, canvas.width, h);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Grupo principal de Saturno inclinado para poder moverlo y girarlo libremente
+    const saturnSystem = new THREE.Group();
+    saturnSystem.rotation.z = -0.34;
+    saturnSystem.rotation.x = 0.22;
+    scene.add(saturnSystem);
+
+    const saturnGeo = new THREE.SphereGeometry(3.0, 64, 64);
+    const saturnMat = new THREE.MeshStandardMaterial({
+      map: createSaturnTexture(),
+      roughness: 0.78,
+      metalness: 0.05
+    });
+    const saturnMesh = new THREE.Mesh(saturnGeo, saturnMat);
+    saturnSystem.add(saturnMesh);
+
+    // 3. Anillos de Saturno (geometría de anillos + partículas brillantes)
+    const ringGeoMesh = new THREE.RingGeometry(4.0, 7.6, 128);
+    const posAttr = ringGeoMesh.attributes.position;
+    const v3 = new THREE.Vector3();
+    for (let i = 0; i < posAttr.count; i++) {
+      v3.fromBufferAttribute(posAttr, i);
+      const len = v3.length();
+      // Suave transparencia en bordes y división de Cassini
+      ringGeoMesh.setAttribute('uv', ringGeoMesh.attributes.uv);
+      void len;
+    }
+
+    const ringMatMesh = new THREE.MeshBasicMaterial({
+      color: 0xf5d6b0,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.34
+    });
+    const saturnRingMesh = new THREE.Mesh(ringGeoMesh, ringMatMesh);
+    saturnRingMesh.rotation.x = Math.PI / 2;
+    saturnSystem.add(saturnRingMesh);
+
+    const ringCount = 5600;
+    const ringPositions = new Float32Array(ringCount * 3);
+    const ringColors = new Float32Array(ringCount * 3);
+    const ringPalette = [0xffe2be, 0xffc2d9, 0xf2cfa5, 0xff9ec2, 0xfff5eb];
+
+    for (let i = 0; i < ringCount; i++) {
+      const radius = 4.15 + Math.random() * 3.8;
+      const angle = Math.random() * Math.PI * 2;
+      const ySpread = (Math.random() - 0.5) * 0.22;
+
+      ringPositions[i * 3] = Math.cos(angle) * radius;
+      ringPositions[i * 3 + 1] = ySpread;
+      ringPositions[i * 3 + 2] = Math.sin(angle) * radius;
+
+      const col = new THREE.Color(ringPalette[Math.floor(Math.random() * ringPalette.length)]);
+      ringColors[i * 3] = col.r;
+      ringColors[i * 3 + 1] = col.g;
+      ringColors[i * 3 + 2] = col.b;
+    }
+
+    const ringParticlesGeo = new THREE.BufferGeometry();
+    ringParticlesGeo.setAttribute('position', new THREE.BufferAttribute(ringPositions, 3));
+    ringParticlesGeo.setAttribute('color', new THREE.BufferAttribute(ringColors, 3));
+
+    const ringParticlesMat = new THREE.PointsMaterial({
+      size: 0.13,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.9,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    const ringParticles = new THREE.Points(ringParticlesGeo, ringParticlesMat);
+    saturnSystem.add(ringParticles);
+
+    // 4. Rosas como "lunas" orbitando alrededor de Saturno
+    function createRoseTexture() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 160;
+      canvas.height = 160;
+      const ctx = canvas.getContext('2d');
+
+      ctx.shadowColor = 'rgba(255, 110, 165, 0.9)';
+      ctx.shadowBlur = 18;
+      ctx.font = '98px serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🌹', 80, 84);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const roseTexture = createRoseTexture();
+    const orbitingItems = [];
+    const roseCount = 30;
+
+    for (let i = 0; i < roseCount; i++) {
+      const mat = new THREE.SpriteMaterial({
+        map: roseTexture,
+        transparent: true,
+        opacity: 0.96
+      });
+      const sprite = new THREE.Sprite(mat);
+      const radius = 5.0 + Math.random() * 6.4;
+      const angle = (i / roseCount) * Math.PI * 2 + Math.random() * 0.3;
+      const yOffset = (Math.random() - 0.5) * 1.6;
+      const scale = 1.05 + Math.random() * 0.65;
+
+      sprite.position.set(
+        Math.cos(angle) * radius,
+        yOffset,
+        Math.sin(angle) * radius
+      );
+      sprite.scale.set(scale, scale, 1);
+
+      saturnSystem.add(sprite);
+      orbitingItems.push({
+        obj: sprite,
+        radius,
+        angle,
+        yOffset,
+        speed: (0.14 + Math.random() * 0.16) * (Math.random() > 0.5 ? 1 : -1)
+      });
+    }
+
+    // 5. Frases bonitas del Día de las Madres y de cariño como su yerno
+    const phrases = [
+      'Feliz Día de las Madres, suegra',
+      'De parte de su yerno con cariño',
+      'Que pase un día muy bonito',
+      'Le tengo mucho afecto y respeto',
+      'Siempre le deseo lo mejor',
+      'Gracias por ser tan especial',
+      'Hoy y siempre, muchas bendiciones',
+      'Un día lleno de alegría para usted',
+      'Con todo mi aprecio, su yerno',
+      'Que nunca le falte una sonrisa'
+    ];
+
+    function createPhraseTexture(text) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 820;
+      canvas.height = 140;
+      const ctx = canvas.getContext('2d');
+
+      ctx.font = '700 48px "Dancing Script", cursive';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      ctx.shadowColor = 'rgba(255, 115, 165, 0.95)';
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = '#fff5f9';
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    phrases.forEach((phrase, idx) => {
+      const mat = new THREE.SpriteMaterial({
+        map: createPhraseTexture(phrase),
+        transparent: true,
+        opacity: 0.96,
+        depthWrite: false
+      });
+      const sprite = new THREE.Sprite(mat);
+      const radius = 6.2 + (idx % 4) * 1.45;
+      const angle = (idx / phrases.length) * Math.PI * 2;
+      const yOffset = ((idx % 3) - 1) * 1.4;
+
+      sprite.position.set(
+        Math.cos(angle) * radius,
+        yOffset,
+        Math.sin(angle) * radius
+      );
+      sprite.scale.set(4.8, 0.92, 1);
+
+      saturnSystem.add(sprite);
+      orbitingItems.push({
+        obj: sprite,
+        radius,
+        angle,
+        yOffset,
+        speed: 0.1 + (idx % 3) * 0.025
+      });
+    });
+
+    // Carta sorpresa al tocar a Saturno o el botón
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    const letterOverlay = document.getElementById('letterOverlay');
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const closeLetterBtn = document.getElementById('closeLetterBtn');
+
+    openLetterBtn.addEventListener('click', () => {
+      letterOverlay.classList.add('active');
+    });
+
+    closeLetterBtn.addEventListener('click', () => {
+      letterOverlay.classList.remove('active');
+    });
+
+    letterOverlay.addEventListener('click', (e) => {
+      if (e.target === letterOverlay) {
+        letterOverlay.classList.remove('active');
+      }
+    });
+
+    let pointerDownPos = { x: 0, y: 0 };
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (dist > 8) return;
+
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObject(saturnMesh, false);
+      if (hits.length > 0) {
+        letterOverlay.classList.add('active');
+      }
+    });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      const elapsed = clock.getElapsedTime();
+
+      saturnMesh.rotation.y += dt * 0.24;
+      ringParticles.rotation.y += dt * 0.15;
+      stars.rotation.y += dt * 0.015;
+
+      for (const item of orbitingItems) {
+        item.angle += item.speed * dt;
+        item.obj.position.x = Math.cos(item.angle) * item.radius;
+        item.obj.position.z = Math.sin(item.angle) * item.radius;
+        item.obj.position.y = item.yOffset + Math.sin(elapsed * 1.8 + item.angle * 2) * 0.22;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
